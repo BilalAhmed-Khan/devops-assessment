@@ -1,0 +1,77 @@
+# CI/CD Pipeline Template
+# This is a starter template for the GitHub Actions workflow
+# Students should complete this file as part of the assessment
+
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  # TODO: Add your environment variables here
+  NODE_VERSION: '18'
+  
+jobs:
+  # TODO: Complete the build job
+  build:
+    name: Build and Test
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      # TODO: Add steps for:
+      # - Setup Node.js
+      # - Cache dependencies
+      # - Install dependencies
+      # - Run tests
+      # - Build application
+        
+  # TODO: Complete the docker job
+  docker:
+    name: Build Docker Image
+    needs: build
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      # TODO: Add steps for:
+      # - Setup Docker Buildx
+      # - Build Docker image
+      # - Test Docker image
+      
+  # TODO: Complete the security job
+  security:
+    name: Security Scan
+    needs: docker
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      # TODO: Add steps for:
+      # - Dockerfile linting
+      # - Vulnerability scanning
+      
+  # TODO: Complete the deploy job
+  deploy:
+    name: Deploy to Railway
+    needs: [build, docker, security]
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      # TODO: Add steps for:
+      # - Install Railway CLI
+      # - Deploy to Railway
+      # - Verify deployment
